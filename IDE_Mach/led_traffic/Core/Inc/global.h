@@ -10,16 +10,13 @@
 
 #include "main.h"
 
-// Trạng thái khởi tạo chung
 #define INIT                0
 
-// Các trạng thái FSM Tự Động (1 -> 4)
 #define AUTO_RED_GREEN      1
 #define AUTO_RED_YELLOW     2
 #define AUTO_GREEN_RED      3
 #define AUTO_YELLOW_RED     4
 
-// Các trạng thái Chỉnh Thời Gian / Manual (11 -> 13)
 #define MODE_MODIFY_RED     11
 #define MODE_MODIFY_YELLOW  12
 #define MODE_MODIFY_GREEN   13

@@ -5,7 +5,7 @@
  *      Author: Admin
  */
 
-#include "softwaretimer.h"
+#include "software_timer.h"
 
 int timer_flag[MAX_TIMERS] = {0};
 static int timer_counter[MAX_TIMERS] = {0};

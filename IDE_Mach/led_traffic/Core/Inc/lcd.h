@@ -10,9 +10,9 @@
 
 void lcd_init(void);
 void lcd_clear(void);
-void lcd_goto(int row, int col);                       // row: 0..1, col: 0..15
+void lcd_goto(int row, int col);
 void lcd_str(const char *s);
-void lcd_put_number(int row, int col, int value, int digits);  // căn phải, đệm khoảng trắng
+void lcd_put_number(int row, int col, int value, int digits);
 
 
 #endif /* INC_LCD_H_ */

@@ -23,7 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "scheduler.h"
-#include "softwaretimer.h"
+#include "software_timer.h"
 #include "button.h"
 #include "dht20.h"
 #include "lcd.h"
@@ -70,7 +70,12 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+void task_auto(void) {
+    if (mode == MODE_NORMAL) fsm_automatic_run();
+}
+void task_countdown_display(void) {
+    if (mode == MODE_NORMAL) display_countdown_lcd();
+}
 /* USER CODE END 0 */
 
 /**
@@ -105,7 +110,22 @@ int main(void)
   MX_I2C1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
+  clearAllLEDs();
+    lcd_init();
+    DHT20_Init(); // Khởi tạo DHT20
 
+  lcd_goto(0, 0); lcd_str("HELLO STM32     ");
+  lcd_goto(1, 0); lcd_str("LCD READY       ");
+  HAL_Delay(1000);
+
+
+
+    SCH_Init();
+    SCH_Add_Task(button_reading, 0, 1);
+    SCH_Add_Task(fsm_for_input_processing, 0, 1);
+    SCH_Add_Task(task_auto, 0, 100);
+    SCH_Add_Task(task_countdown_display, 1, 100);
+    SCH_Add_Task(DHT20_Read, 5, 200);
   HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
 

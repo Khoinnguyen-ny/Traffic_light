@@ -6,7 +6,7 @@
 #include "fsm_manual.h"
 #include "button.h"
 #include <stdio.h>
-#include "softwaretimer.h"
+#include "software_timer.h"
 #include "global.h"
 #include "traffic_light.h"
 #include "lcd.h"
