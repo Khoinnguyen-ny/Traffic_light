@@ -12,10 +12,10 @@
 
 #define NO_OF_BUTTONS 4
 
-#define BTN_MODE_IDX    0   // chuyen che do: 1 -> 2 -> 3 -> 4 -> 1
-#define BTN_SELECT_IDX  1   // luu gia tri dang chinh
-#define BTN_INC_IDX     2   // tang
-#define BTN_DEC_IDX     3   // giam
+#define BTN_MODE_IDX    0
+#define BTN_SELECT_IDX  1
+#define BTN_INC_IDX     2
+#define BTN_DEC_IDX     3
 
 
 #define DURATION_FOR_AUTO_INCREASING 100

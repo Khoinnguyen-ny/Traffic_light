@@ -102,9 +102,9 @@ void Task_LCD_Display(void) {
 			break;
 
 		case MODE_MODIFY_YELLOW:
-			sprintf(line1, "MODE: CHINH VANG   %02ds");
-			sprintf(line2, "THOI GIAN:   ", temp_duration);
-			break;
+		    sprintf(line1, "MODE: CHINH VANG");
+		    sprintf(line2, "THOI GIAN: %02ds ", temp_duration);
+		    break;
 
 		case MODE_MODIFY_GREEN:
 			sprintf(line1, "MODE: CHINH XANH");
